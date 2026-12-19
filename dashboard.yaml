@@ -1,0 +1,24 @@
+type: markdown
+title: Gießen-Familienradar
+entity_id: sensor.giessen_familienradar
+content: >-
+  {% set radar = 'sensor.giessen_familienradar' %}
+  {% if not has_value(radar) %}
+  Die Veranstaltungskalender sind gerade nicht erreichbar.
+  {% else %}
+  {% set events = state_attr(radar, 'events') or [] %}
+  {% for e in events %}
+  ### {{ e.title | e | replace('[','') | replace(']','') | replace('!','') }}
+
+  **{{ as_datetime(e.start).strftime('%d.%m.%Y') }}{% if e.time %} · {{ e.time | e }}{% endif %}** · {{ e.place | e }}
+
+  {% if e.price %}{{ e.price | e }}{% else %}Preis und Anmeldung beim Veranstalter prüfen.{% endif %}
+
+  [Details und Anfahrt]({{ e.url | urlencode | replace('%3A',':') | replace('%2F','/') | replace('%3F','?') | replace('%3D','=') | replace('%26','&') }}) · {{ e.source | e }}
+
+  {% else %}
+  Momentan keine passenden Familientermine gefunden.
+  {% endfor %}
+  {% set failed = state_attr(radar, 'failed_sources') or [] %}
+  {% if failed %}**Aktuell nicht erreichbar:** {{ failed | join(', ') }}.{% endif %}
+  {% endif %}

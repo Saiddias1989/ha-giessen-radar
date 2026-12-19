@@ -1,0 +1,12 @@
+{
+  "domain": "giessen_radar",
+  "name": "Gießen-Familienradar",
+  "version": "0.1.0",
+  "documentation": "https://github.com/Saiddias1989/ha-giessen-radar",
+  "codeowners": [],
+  "config_flow": true,
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "issue_tracker": "https://github.com/Saiddias1989/ha-giessen-radar/issues"
+}
