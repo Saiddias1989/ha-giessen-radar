@@ -1,8 +1,12 @@
 # Gießen-Familienradar für Home Assistant
 
-Eigenständige Testversion 0.1.0. Öffentliche Veranstaltungen aus dem Gießener Stadtkalender und dem Kalender des Mathematikums. Kein Benutzerkonto, kein API-Schlüssel, keine Buchungen und keine automatische Push.
+Eigenständige Community-Integration. Öffentliche Veranstaltungen aus dem Gießener Stadtkalender und dem Kalender des Mathematikums. Kein Benutzerkonto, kein API-Schlüssel, keine Buchungen und keine automatische Push.
 
 ## Installieren
+
+[Im Home Assistant Marketplace als benutzerdefiniertes Repository öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Saiddias1989&repository=ha-giessen-radar&category=integration). Danach **Gießen-Familienradar** in Einstellungen → Geräte & Dienste hinzufügen.
+
+### Manuell installieren
 
 1. Den Ordner custom_components/giessen_radar in die Konfiguration kopieren und Home Assistant neu starten.
 2. In Einstellungen → Geräte & Dienste → Integration hinzufügen nach Gießen-Familienradar suchen.
